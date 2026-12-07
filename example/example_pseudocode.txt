@@ -1,0 +1,88 @@
+FUNCTION main  // Main
+
+START User opens NAS web app / PWA (main())
+  Login screen — passkey/SSO + remember-device UI
+  Authenticate user (passkey / 2FA): JWT
+  ON AUTHENTICATED:
+    Resolve role: viewer · contributor · curator — scope API surface & UI nav
+    ON ALLOWED:
+      Library home — browse & search music/video, favorites, role-scoped nav
+      PARALLEL
+        BRANCH branch 1:
+          Catalog index query — fuzzy match on title/artist/year → paths + metadata
+          ON HITS:
+            IF ≥1 hit in catalog index for this user THEN
+              Item detail + player UI — stream/download buttons, metadata card, share link
+              Open media file from share /volume1/music · /video (FLAC, MKV…): read
+              ON DATA:
+                Stream & download handler — transcode, bitrate ladder, resume (Range), per-user quota
+                IF transcode ok && bitrate ladder resolved && file readable THEN
+                  Audit log: play/download event (user · item · bitrate)
+                  RESPOND 200
+                ELSE
+                  Audit log: lookup/stream failures — missing file, corrupt media, index down:
+                  Audit log: lookup/stream failures — missing file, corrupt media, index down
+                  RESPOND 200
+                END IF
+              ON ERROR:
+                -> continue at "Audit log: lookup/stream failures — missing file, corrupt media, index down" (see above)
+            ELSE
+              'Not in list' request screen — guided form UX + live dedupe hint ('similar item exists'):
+              'Not in list' request screen — guided form UX + live dedupe hint ('similar item exists')
+              Submit item request: title · type music|video · source & quality hints
+              ON VALID:
+                Create pending ticket · dedupe vs catalog & open requests · status=pending
+                CALL Request Pipeline(ticket_id)
+                RESPOND 200
+              ON INVALID:
+                -> continue at "'Not in list' request screen — guided form UX + live dedupe hint ('similar item exists')" (see above)
+            END IF
+          ON ERROR:
+            -> continue at "Audit log: lookup/stream failures — missing file, corrupt media, index down" (see above)
+        BRANCH branch 2:
+          -> continue at "'Not in list' request screen — guided form UX + live dedupe hint ('similar item exists')" (see above)
+      END PARALLEL
+    ON DENIED:
+      RESPOND 200
+  ON DENIED:
+    Audit log: failed login (user · IP)
+    RESPOND 200
+
+Cron trigger — nightly maintenance window (02:30): 30 2 * * *
+CALL Archive & Git Sync(run_id)
+Audit log: archive/git run summary (size · sha · duration) → audit.jsonl
+Append audit.jsonl — structured JSONL, per-user events, rotated by size/date: append /volume1/logs/audit.jsonl
+END
+END FUNCTION
+
+FUNCTION Request Pipeline  // subflow
+
+START Request Pipeline (main())
+  Curator review UI: RequestReview
+  IF curator approved (source + quality check) THEN
+    Ingest to /volume1 shares: normalize name/path · sha256 verify
+    Update catalog index: title · artist · year · genre · path
+    Jellyfin Library/Refresh: index new files into Jellyfin
+    Audit log: ingest run: [info] ticket · file · size · sha256
+    RESPOND 200 item in library · update tracker
+    END
+  ELSE
+    RESPOND 200 status=rejected + reason · update tracker
+  END IF
+END FUNCTION
+
+FUNCTION Archive & Git Sync  // subflow
+
+START Archive & Git Sync (main())
+  Snapshot catalog: export index + audit + shares manifest (files · size · sha256)
+  Compress snapshot: tar → /volume1/backups/snapshots · keep 30 daily / 12 weekly
+  Git commit: repo /volume1/git · author nas-bot · msg run_id + stats
+  Push to remote: Gitea on LAN · verify HEAD
+  IF remote HEAD matches local commit THEN
+    End / Return:
+    END
+  ELSE
+    Alert: push failed: [warn] keep local commit · retry next window
+    -> continue at "End / Return" (see above)
+  END IF
+END FUNCTION

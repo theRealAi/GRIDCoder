@@ -1,0 +1,21 @@
+{
+  "name": "gridcoder",
+  "version": "0.9.0",
+  "private": true,
+  "author": "Julien Brami <jbrami@pm.me>",
+  "license": "AGPL-3.0-only",
+  "description": "GRIDCoder flowchart builder. This package.json only exists for building the standalone executables; the app itself has no dependencies and no build step.",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "package": "node build/package.mjs",
+    "test:exe": "node mcp/test-client.mjs --exe"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6",
+    "resedit": "^3.1.1"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}

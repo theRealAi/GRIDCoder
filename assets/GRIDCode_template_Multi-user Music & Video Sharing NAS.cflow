@@ -1,0 +1,1390 @@
+{
+  "format": "gridcoder",
+  "version": 1,
+  "meta": {
+    "title": "Multi-user Music & Video Sharing NAS",
+    "created": "2026-11-17T00:49:51.710Z",
+    "modified": "2026-11-17T05:08:37.593Z"
+  },
+  "settings": {
+    "grid": {
+      "style": "dots",
+      "spacing": 24,
+      "snap": true
+    },
+    "layout": "LR",
+    "theme": "system",
+    "edgeStyle": "bezier",
+    "portLabels": false,
+    "guides": true
+  },
+  "viewport": {
+    "x": 127.61753885809503,
+    "y": 381.0973370714557,
+    "zoom": 0.8014059058975512
+  },
+  "nodes": [
+    {
+      "id": "s0",
+      "type": "flow.start",
+      "x": 15,
+      "y": 54,
+      "w": 170,
+      "h": 60,
+      "title": "User opens NAS web app / PWA",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "kind": "main()",
+        "name": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "u_login",
+      "type": "ui.render",
+      "x": 290,
+      "y": 54,
+      "w": 200,
+      "h": 60,
+      "title": "Login screen — passkey/SSO + remember-device UI",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "component": "",
+        "props": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "u_home",
+      "type": "ui.render",
+      "x": 1160,
+      "y": 4,
+      "w": 200,
+      "h": 60,
+      "title": "Library home — browse & search music/video, favorites, role-scoped nav",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "component": "",
+        "props": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "u_req",
+      "type": "ui.render",
+      "x": 2340,
+      "y": 154,
+      "w": 200,
+      "h": 60,
+      "title": "'Not in list' request screen — guided form UX + live dedupe hint ('similar item exists')",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "component": "",
+        "props": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "f_sub",
+      "type": "ui.form",
+      "x": 2640,
+      "y": 240,
+      "w": 200,
+      "h": 64,
+      "title": "Submit item request: title · type music|video · source & quality hints",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "form": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "u_item",
+      "type": "ui.render",
+      "x": 2340,
+      "y": 54,
+      "w": 200,
+      "h": 60,
+      "title": "Item detail + player UI — stream/download buttons, metadata card, share link",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "component": "",
+        "props": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "a_auth",
+      "type": "sec.authn",
+      "x": 580,
+      "y": 52,
+      "w": 200,
+      "h": 64,
+      "title": "Authenticate user (passkey / 2FA)",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "method": "JWT"
+      },
+      "parent": null
+    },
+    {
+      "id": "a_role",
+      "type": "sec.authz",
+      "x": 870,
+      "y": 0,
+      "w": 200,
+      "h": 64,
+      "title": "Resolve role: viewer · contributor · curator — scope API surface & UI nav",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "permission": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "sp_intent",
+      "type": "flow.split",
+      "x": 1450,
+      "y": 102,
+      "w": 200,
+      "h": 64,
+      "title": "Route user intent (search existing vs request new)",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "branches": 2
+      },
+      "parent": null
+    },
+    {
+      "id": "r_401",
+      "type": "net.respond",
+      "x": 1160,
+      "y": 204,
+      "w": 200,
+      "h": 60,
+      "title": "Respond 401 — error toast with retry hint in UI",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "status": 200,
+        "body": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "r_403",
+      "type": "net.respond",
+      "x": 1160,
+      "y": 104,
+      "w": 200,
+      "h": 60,
+      "title": "Respond 403 — 'contact curator' state in UI",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "status": 200,
+        "body": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "svc_stream",
+      "type": "flow.process",
+      "x": 2920,
+      "y": 54,
+      "w": 200,
+      "h": 60,
+      "title": "Stream & download handler — transcode, bitrate ladder, resume (Range), per-user quota",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "action": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "r_fail",
+      "type": "net.respond",
+      "x": 3810,
+      "y": 154,
+      "w": 200,
+      "h": 60,
+      "title": "Respond 5xx — in-app error state UI + auto issue ticket",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "status": 200,
+        "body": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "svc_req",
+      "type": "flow.process",
+      "x": 2920,
+      "y": 154,
+      "w": 200,
+      "h": 60,
+      "title": "Create pending ticket · dedupe vs catalog & open requests · status=pending",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "action": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "n_pipe",
+      "type": "flow.subflow",
+      "x": 3220,
+      "y": 156,
+      "w": 200,
+      "h": 60,
+      "title": "Review & ingest pipeline (sub-flow)",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "name": "Request Pipeline",
+        "args": "ticket_id"
+      },
+      "parent": null
+    },
+    {
+      "id": "r_req",
+      "type": "net.respond",
+      "x": 3528,
+      "y": 288,
+      "w": 200,
+      "h": 60,
+      "title": "Respond: request tracker page + push notification to requester",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "status": 200,
+        "body": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "note_auth",
+      "type": "note.note",
+      "x": 460,
+      "y": 402,
+      "w": 452,
+      "h": 198,
+      "title": "Every mutating API call re-runs authz and writes an audit event. Roles — viewer (stream/download) · contributor (request items, add own uploads) · curator (approve requests, delete).",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "text": "Every mutating API call re-runs authz and writes an audit event. Roles — viewer (stream/download) · contributor (request items, add own uploads) · curator (approve requests, delete)."
+      },
+      "parent": null
+    },
+    {
+      "id": "s_search",
+      "type": "data.search",
+      "x": 1752,
+      "y": 50,
+      "w": 200,
+      "h": 64,
+      "title": "Catalog index query — fuzzy match on title/artist/year → paths + metadata",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "index": "",
+        "query": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "m_share",
+      "type": "data.file",
+      "x": 2616,
+      "y": -24,
+      "w": 200,
+      "h": 64,
+      "title": "Open media file from share /volume1/music · /video (FLAC, MKV…)",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "mode": "read",
+        "path": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "note_shares",
+      "type": "note.note",
+      "x": 1450,
+      "y": 407,
+      "w": 374,
+      "h": 145,
+      "title": "Shares are read-only for viewers — writes only happen through the ingest pipeline, so catalog index + git history stay consistent.",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "text": "Shares are read-only for viewers — writes only happen through the ingest pipeline, so catalog index + git history stay consistent."
+      },
+      "parent": null
+    },
+    {
+      "id": "l_den",
+      "type": "err.log",
+      "x": 870,
+      "y": 104,
+      "w": 200,
+      "h": 60,
+      "title": "Audit log: failed login (user · IP)",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "level": "info",
+        "message": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "l_err",
+      "type": "err.log",
+      "x": 3552,
+      "y": 134,
+      "w": 200,
+      "h": 60,
+      "title": "Audit log: lookup/stream failures — missing file, corrupt media, index down",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "level": "info",
+        "message": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "l_ok",
+      "type": "err.log",
+      "x": 3552,
+      "y": -72,
+      "w": 200,
+      "h": 60,
+      "title": "Audit log: play/download event (user · item · bitrate)",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "level": "info",
+        "message": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "f_audit",
+      "type": "data.file",
+      "x": 870,
+      "y": 204,
+      "w": 200,
+      "h": 64,
+      "title": "Append audit.jsonl — structured JSONL, per-user events, rotated by size/date",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "mode": "append",
+        "path": "/volume1/logs/audit.jsonl"
+      },
+      "parent": null
+    },
+    {
+      "id": "t_arch",
+      "type": "ev.timer",
+      "x": 0,
+      "y": 154,
+      "w": 200,
+      "h": 60,
+      "title": "Cron trigger — nightly maintenance window (02:30)",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "cron": "30 2 * * *"
+      },
+      "parent": null
+    },
+    {
+      "id": "n_ops",
+      "type": "flow.subflow",
+      "x": 290,
+      "y": 154,
+      "w": 200,
+      "h": 60,
+      "title": "Self-archive + git-track run (sub-flow)",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "name": "Archive & Git Sync",
+        "args": "run_id"
+      },
+      "parent": null
+    },
+    {
+      "id": "l_run",
+      "type": "err.log",
+      "x": 580,
+      "y": 156,
+      "w": 200,
+      "h": 60,
+      "title": "Audit log: archive/git run summary (size · sha · duration) → audit.jsonl",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "level": "info",
+        "message": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "d_have",
+      "type": "flow.decision",
+      "x": 2016,
+      "y": 34,
+      "w": 220,
+      "h": 64,
+      "title": "Search returned a match?",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "condition": "≥1 hit in catalog index for this user"
+      },
+      "parent": null
+    },
+    {
+      "id": "r_play",
+      "type": "net.respond",
+      "x": 3810,
+      "y": 54,
+      "w": 200,
+      "h": 60,
+      "title": "Respond: HTTP 206 stream / signed download URL → player UI",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "status": 200,
+        "body": ""
+      },
+      "parent": null
+    },
+    {
+      "id": "d_stream",
+      "type": "flow.decision",
+      "x": 3210,
+      "y": 52,
+      "w": 220,
+      "h": 64,
+      "title": "Stream healthy? (transcode · bitrate · IO)",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "condition": "transcode ok && bitrate ladder resolved && file readable"
+      },
+      "parent": null
+    },
+    {
+      "id": "e_done",
+      "type": "flow.end",
+      "x": 1160,
+      "y": 294,
+      "w": 170,
+      "h": 60,
+      "title": "Maintenance run complete",
+      "color": null,
+      "collapsed": false,
+      "data": {
+        "value": ""
+      },
+      "parent": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "s0_next_u_login_in",
+      "from": {
+        "node": "s0",
+        "port": "next"
+      },
+      "to": {
+        "node": "u_login",
+        "port": "in"
+      },
+      "label": "open app"
+    },
+    {
+      "id": "u_login_next_a_auth_in",
+      "from": {
+        "node": "u_login",
+        "port": "next"
+      },
+      "to": {
+        "node": "a_auth",
+        "port": "in"
+      },
+      "label": "submit passkey / credentials"
+    },
+    {
+      "id": "a_auth_denied_l_den_in",
+      "from": {
+        "node": "a_auth",
+        "port": "denied"
+      },
+      "to": {
+        "node": "l_den",
+        "port": "in"
+      },
+      "label": "invalid creds · expired session"
+    },
+    {
+      "id": "l_den_next_r_401_in",
+      "from": {
+        "node": "l_den",
+        "port": "next"
+      },
+      "to": {
+        "node": "r_401",
+        "port": "in"
+      },
+      "label": ""
+    },
+    {
+      "id": "a_auth_authenticated_a_role_in",
+      "from": {
+        "node": "a_auth",
+        "port": "authenticated"
+      },
+      "to": {
+        "node": "a_role",
+        "port": "in"
+      },
+      "label": "identity verified"
+    },
+    {
+      "id": "a_role_denied_r_403_in",
+      "from": {
+        "node": "a_role",
+        "port": "denied"
+      },
+      "to": {
+        "node": "r_403",
+        "port": "in"
+      },
+      "label": "disabled / no role → contact curator"
+    },
+    {
+      "id": "a_role_allowed_u_home_in",
+      "from": {
+        "node": "a_role",
+        "port": "allowed"
+      },
+      "to": {
+        "node": "u_home",
+        "port": "in"
+      },
+      "label": "permissions attached to session"
+    },
+    {
+      "id": "u_home_next_sp_intent_in",
+      "from": {
+        "node": "u_home",
+        "port": "next"
+      },
+      "to": {
+        "node": "sp_intent",
+        "port": "in"
+      },
+      "label": ""
+    },
+    {
+      "id": "sp_intent_b1_s_search_in",
+      "from": {
+        "node": "sp_intent",
+        "port": "b1"
+      },
+      "to": {
+        "node": "s_search",
+        "port": "in"
+      },
+      "label": "browse / search catalog"
+    },
+    {
+      "id": "sp_intent_b2_u_req_in",
+      "from": {
+        "node": "sp_intent",
+        "port": "b2"
+      },
+      "to": {
+        "node": "u_req",
+        "port": "in"
+      },
+      "label": "'not in list' → request screen"
+    },
+    {
+      "id": "s_search_hits_d_have_in",
+      "from": {
+        "node": "s_search",
+        "port": "hits"
+      },
+      "to": {
+        "node": "d_have",
+        "port": "in"
+      },
+      "label": ""
+    },
+    {
+      "id": "u_item_next_m_share_in",
+      "from": {
+        "node": "u_item",
+        "port": "next"
+      },
+      "to": {
+        "node": "m_share",
+        "port": "in"
+      },
+      "label": ""
+    },
+    {
+      "id": "l_ok_next_r_play_in",
+      "from": {
+        "node": "l_ok",
+        "port": "next"
+      },
+      "to": {
+        "node": "r_play",
+        "port": "in"
+      },
+      "label": ""
+    },
+    {
+      "id": "m_share_data_svc_stream_in",
+      "from": {
+        "node": "m_share",
+        "port": "data"
+      },
+      "to": {
+        "node": "svc_stream",
+        "port": "in"
+      },
+      "label": ""
+    },
+    {
+      "id": "d_have_true_u_item_in",
+      "from": {
+        "node": "d_have",
+        "port": "true"
+      },
+      "to": {
+        "node": "u_item",
+        "port": "in"
+      },
+      "label": "match found → item + player"
+    },
+    {
+      "id": "d_have_false_u_req_in",
+      "from": {
+        "node": "d_have",
+        "port": "false"
+      },
+      "to": {
+        "node": "u_req",
+        "port": "in"
+      },
+      "label": "no match → request flow"
+    },
+    {
+      "id": "u_req_next_f_sub_in",
+      "from": {
+        "node": "u_req",
+        "port": "next"
+      },
+      "to": {
+        "node": "f_sub",
+        "port": "in"
+      },
+      "label": "fill request form"
+    },
+    {
+      "id": "f_sub_valid_svc_req_in",
+      "from": {
+        "node": "f_sub",
+        "port": "valid"
+      },
+      "to": {
+        "node": "svc_req",
+        "port": "in"
+      },
+      "label": "submit ticket"
+    },
+    {
+      "id": "f_sub_invalid_u_req_in",
+      "from": {
+        "node": "f_sub",
+        "port": "invalid"
+      },
+      "to": {
+        "node": "u_req",
+        "port": "in"
+      },
+      "label": "fix fields / dedupe hint"
+    },
+    {
+      "id": "svc_req_next_n_pipe_in",
+      "from": {
+        "node": "svc_req",
+        "port": "next"
+      },
+      "to": {
+        "node": "n_pipe",
+        "port": "in"
+      },
+      "label": "queue for review"
+    },
+    {
+      "id": "n_pipe_next_r_req_in",
+      "from": {
+        "node": "n_pipe",
+        "port": "next"
+      },
+      "to": {
+        "node": "r_req",
+        "port": "in"
+      },
+      "label": "ingested + notified"
+    },
+    {
+      "id": "t_arch_tick_n_ops_in",
+      "from": {
+        "node": "t_arch",
+        "port": "tick"
+      },
+      "to": {
+        "node": "n_ops",
+        "port": "in"
+      },
+      "label": "nightly run"
+    },
+    {
+      "id": "n_ops_next_l_run_in",
+      "from": {
+        "node": "n_ops",
+        "port": "next"
+      },
+      "to": {
+        "node": "l_run",
+        "port": "in"
+      },
+      "label": "run complete"
+    },
+    {
+      "id": "s_search_error_l_err_in",
+      "from": {
+        "node": "s_search",
+        "port": "error"
+      },
+      "to": {
+        "node": "l_err",
+        "port": "in"
+      },
+      "label": "index down / timeout"
+    },
+    {
+      "id": "m_share_error_l_err_in",
+      "from": {
+        "node": "m_share",
+        "port": "error"
+      },
+      "to": {
+        "node": "l_err",
+        "port": "in"
+      },
+      "label": "missing / corrupt file"
+    },
+    {
+      "id": "svc_stream_next_d_stream_in",
+      "from": {
+        "node": "svc_stream",
+        "port": "next"
+      },
+      "to": {
+        "node": "d_stream",
+        "port": "in"
+      },
+      "label": "stream result"
+    },
+    {
+      "id": "d_stream_true_l_ok_in",
+      "from": {
+        "node": "d_stream",
+        "port": "true"
+      },
+      "to": {
+        "node": "l_ok",
+        "port": "in"
+      },
+      "label": "OK → audit + 206"
+    },
+    {
+      "id": "d_stream_false_l_err_in",
+      "from": {
+        "node": "d_stream",
+        "port": "false"
+      },
+      "to": {
+        "node": "l_err",
+        "port": "in"
+      },
+      "label": "fault → audit log"
+    },
+    {
+      "id": "l_err_next_r_fail_in",
+      "from": {
+        "node": "l_err",
+        "port": "next"
+      },
+      "to": {
+        "node": "r_fail",
+        "port": "in"
+      },
+      "label": "→ 5xx error UI + ticket"
+    },
+    {
+      "id": "l_run_next_f_audit_in",
+      "from": {
+        "node": "l_run",
+        "port": "next"
+      },
+      "to": {
+        "node": "f_audit",
+        "port": "in"
+      },
+      "label": "persist run summary"
+    },
+    {
+      "id": "f_audit_data_e_done_in",
+      "from": {
+        "node": "f_audit",
+        "port": "data"
+      },
+      "to": {
+        "node": "e_done",
+        "port": "in"
+      },
+      "label": ""
+    }
+  ],
+  "customTypes": [],
+  "flows": {
+    "f_ozhpfd": {
+      "id": "f_ozhpfd",
+      "name": "Request Pipeline",
+      "nodes": [
+        {
+          "id": "n_axp449",
+          "type": "flow.start",
+          "x": 0,
+          "y": 50,
+          "w": 170,
+          "h": 60,
+          "title": "Start / Entry Point",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "kind": "main()",
+            "name": "Request Pipeline"
+          },
+          "parent": null
+        },
+        {
+          "id": "n_ogl238",
+          "type": "flow.end",
+          "x": 2035,
+          "y": 0,
+          "w": 170,
+          "h": 60,
+          "title": "End / Return",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "value": ""
+          },
+          "parent": null
+        },
+        {
+          "id": "p_review",
+          "type": "ui.render",
+          "x": 260,
+          "y": 50,
+          "w": 200,
+          "h": 60,
+          "title": "Curator review UI",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "component": "RequestReview",
+            "props": "pending queue · source candidates · approve / deny",
+            "route": "/admin/requests",
+            "ui": "pending queue · source candidates · approve / deny"
+          },
+          "parent": null
+        },
+        {
+          "id": "d_ok",
+          "type": "flow.decision",
+          "x": 550,
+          "y": 48,
+          "w": 220,
+          "h": 64,
+          "title": "Approved?",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "condition": "curator approved (source + quality check)"
+          },
+          "parent": null
+        },
+        {
+          "id": "p_deny",
+          "type": "net.respond",
+          "x": 860,
+          "y": 0,
+          "w": 200,
+          "h": 60,
+          "title": "Deny — notify requester",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "status": 200,
+            "body": "status=rejected + reason · update tracker"
+          },
+          "parent": null
+        },
+        {
+          "id": "p_ingest",
+          "type": "flow.process",
+          "x": 860,
+          "y": 100,
+          "w": 200,
+          "h": 60,
+          "title": "Ingest to /volume1 shares",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "action": "normalize name/path · sha256 verify",
+            "desc": "normalize name/path · sha256 verify"
+          },
+          "parent": null
+        },
+        {
+          "id": "p_index",
+          "type": "flow.process",
+          "x": 1150,
+          "y": 50,
+          "w": 200,
+          "h": 60,
+          "title": "Update catalog index",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "action": "title · artist · year · genre · path"
+          },
+          "parent": null
+        },
+        {
+          "id": "p_jf",
+          "type": "flow.process",
+          "x": 1440,
+          "y": 50,
+          "w": 200,
+          "h": 60,
+          "title": "Jellyfin Library/Refresh",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "action": "index new files into Jellyfin"
+          },
+          "parent": null
+        },
+        {
+          "id": "p_log",
+          "type": "err.log",
+          "x": 1730,
+          "y": 50,
+          "w": 200,
+          "h": 60,
+          "title": "Audit log: ingest run",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "level": "info",
+            "message": "ticket · file · size · sha256",
+            "msg": "ticket · file · size · sha256"
+          },
+          "parent": null
+        },
+        {
+          "id": "p_notify",
+          "type": "net.respond",
+          "x": 2020,
+          "y": 100,
+          "w": 200,
+          "h": 60,
+          "title": "Item live — notify requester",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "status": 200,
+            "body": "item in library · update tracker"
+          },
+          "parent": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "n_axp449_next_p_review_in",
+          "from": {
+            "node": "n_axp449",
+            "port": "next"
+          },
+          "to": {
+            "node": "p_review",
+            "port": "in"
+          },
+          "label": ""
+        },
+        {
+          "id": "p_review_next_d_ok_in",
+          "from": {
+            "node": "p_review",
+            "port": "next"
+          },
+          "to": {
+            "node": "d_ok",
+            "port": "in"
+          },
+          "label": ""
+        },
+        {
+          "id": "d_ok_false_p_deny_in",
+          "from": {
+            "node": "d_ok",
+            "port": "false"
+          },
+          "to": {
+            "node": "p_deny",
+            "port": "in"
+          },
+          "label": "rejected"
+        },
+        {
+          "id": "d_ok_true_p_ingest_in",
+          "from": {
+            "node": "d_ok",
+            "port": "true"
+          },
+          "to": {
+            "node": "p_ingest",
+            "port": "in"
+          },
+          "label": "approved"
+        },
+        {
+          "id": "p_ingest_next_p_index_in",
+          "from": {
+            "node": "p_ingest",
+            "port": "next"
+          },
+          "to": {
+            "node": "p_index",
+            "port": "in"
+          },
+          "label": ""
+        },
+        {
+          "id": "p_index_next_p_jf_in",
+          "from": {
+            "node": "p_index",
+            "port": "next"
+          },
+          "to": {
+            "node": "p_jf",
+            "port": "in"
+          },
+          "label": ""
+        },
+        {
+          "id": "p_jf_next_p_log_in",
+          "from": {
+            "node": "p_jf",
+            "port": "next"
+          },
+          "to": {
+            "node": "p_log",
+            "port": "in"
+          },
+          "label": ""
+        },
+        {
+          "id": "p_log_next_p_notify_in",
+          "from": {
+            "node": "p_log",
+            "port": "next"
+          },
+          "to": {
+            "node": "p_notify",
+            "port": "in"
+          },
+          "label": ""
+        },
+        {
+          "id": "p_log_next_n_ogl238_in",
+          "from": {
+            "node": "p_log",
+            "port": "next"
+          },
+          "to": {
+            "node": "n_ogl238",
+            "port": "in"
+          },
+          "label": "pipeline complete"
+        }
+      ]
+    },
+    "f_g9y7l8": {
+      "id": "f_g9y7l8",
+      "name": "Archive & Git Sync",
+      "nodes": [
+        {
+          "id": "n_mguatt",
+          "type": "flow.start",
+          "x": 0,
+          "y": 2,
+          "w": 170,
+          "h": 60,
+          "title": "Start / Entry Point",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "kind": "main()",
+            "name": "Archive & Git Sync"
+          },
+          "parent": null
+        },
+        {
+          "id": "n_h0jriw",
+          "type": "flow.end",
+          "x": 2020,
+          "y": 2,
+          "w": 170,
+          "h": 60,
+          "title": "End / Return",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "value": ""
+          },
+          "parent": null
+        },
+        {
+          "id": "a_snap",
+          "type": "flow.process",
+          "x": 260,
+          "y": 2,
+          "w": 200,
+          "h": 60,
+          "title": "Snapshot catalog",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "action": "export index + audit + shares manifest (files · size · sha256)"
+          },
+          "parent": null
+        },
+        {
+          "id": "a_tar",
+          "type": "flow.process",
+          "x": 550,
+          "y": 2,
+          "w": 200,
+          "h": 60,
+          "title": "Compress snapshot",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "action": "tar → /volume1/backups/snapshots · keep 30 daily / 12 weekly"
+          },
+          "parent": null
+        },
+        {
+          "id": "a_git",
+          "type": "flow.process",
+          "x": 840,
+          "y": 2,
+          "w": 200,
+          "h": 60,
+          "title": "Git commit",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "action": "repo /volume1/git · author nas-bot · msg run_id + stats"
+          },
+          "parent": null
+        },
+        {
+          "id": "a_push",
+          "type": "flow.process",
+          "x": 1130,
+          "y": 2,
+          "w": 200,
+          "h": 60,
+          "title": "Push to remote",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "action": "Gitea on LAN · verify HEAD"
+          },
+          "parent": null
+        },
+        {
+          "id": "a_check",
+          "type": "flow.decision",
+          "x": 1420,
+          "y": 0,
+          "w": 220,
+          "h": 64,
+          "title": "Push ok?",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "condition": "remote HEAD matches local commit"
+          },
+          "parent": null
+        },
+        {
+          "id": "a_alert",
+          "type": "err.log",
+          "x": 1730,
+          "y": 2,
+          "w": 200,
+          "h": 60,
+          "title": "Alert: push failed",
+          "color": null,
+          "collapsed": false,
+          "data": {
+            "level": "warn",
+            "message": "keep local commit · retry next window"
+          },
+          "parent": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "n_mguatt_next_a_snap_in",
+          "from": {
+            "node": "n_mguatt",
+            "port": "next"
+          },
+          "to": {
+            "node": "a_snap",
+            "port": "in"
+          },
+          "label": ""
+        },
+        {
+          "id": "a_snap_next_a_tar_in",
+          "from": {
+            "node": "a_snap",
+            "port": "next"
+          },
+          "to": {
+            "node": "a_tar",
+            "port": "in"
+          },
+          "label": ""
+        },
+        {
+          "id": "a_tar_next_a_git_in",
+          "from": {
+            "node": "a_tar",
+            "port": "next"
+          },
+          "to": {
+            "node": "a_git",
+            "port": "in"
+          },
+          "label": ""
+        },
+        {
+          "id": "a_git_next_a_push_in",
+          "from": {
+            "node": "a_git",
+            "port": "next"
+          },
+          "to": {
+            "node": "a_push",
+            "port": "in"
+          },
+          "label": ""
+        },
+        {
+          "id": "a_push_next_a_check_in",
+          "from": {
+            "node": "a_push",
+            "port": "next"
+          },
+          "to": {
+            "node": "a_check",
+            "port": "in"
+          },
+          "label": ""
+        },
+        {
+          "id": "a_check_true_n_h0jriw_in",
+          "from": {
+            "node": "a_check",
+            "port": "true"
+          },
+          "to": {
+            "node": "n_h0jriw",
+            "port": "in"
+          },
+          "label": "pushed · verified"
+        },
+        {
+          "id": "a_check_false_a_alert_in",
+          "from": {
+            "node": "a_check",
+            "port": "false"
+          },
+          "to": {
+            "node": "a_alert",
+            "port": "in"
+          },
+          "label": "remote unreachable"
+        },
+        {
+          "id": "a_alert_next_n_h0jriw_in",
+          "from": {
+            "node": "a_alert",
+            "port": "next"
+          },
+          "to": {
+            "node": "n_h0jriw",
+            "port": "in"
+          },
+          "label": "return · retry next window"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,102 @@
+/* Reset, variables, themes */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --c-flow: #6b7cff;
+  --c-data: #2fb67c;
+  --c-network: #2d9cdb;
+  --c-logic: #e0a030;
+  --c-errors: #e5534b;
+  --c-security: #9b6bd6;
+  --c-events: #e07a3f;
+  --c-ui: #d65ea0;
+  --c-devops: #6c7a89;
+  --c-ai: #14b8a6;
+  --c-notes: #b8b05a;
+  --flow-sub: #0f9f8a; /* subflow tabs — distinct from Main / accent */
+  --flow-sub-soft: rgba(15, 159, 138, .14);
+  --on-cat: #000;
+
+  --menubar-h: 44px;
+  --ease: 120ms ease;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f7f5;
+  --dot: #c9c9c4;
+  --panel: #ffffff;
+  --panel-2: #f0f0ed;
+  --text: #1f2328;
+  --text-2: #565c64;
+  --border: #cfcfc9;
+  --accent: #4455dd;
+  --accent-soft: rgba(68, 85, 221, .12);
+  --wire: #6b7280;
+  --wire-data: #1f78b4;
+  --wire-error: #c9352c;
+  --wire-event: #c2571b;
+  --node-bg: #ffffff;
+  --port-fill: #ffffff;
+  --port-border: #4b5563;
+  --danger: #c9352c;
+  --shadow: 0 1px 3px rgba(20, 20, 30, .16);
+  --shadow-lg: 0 10px 30px rgba(20, 20, 30, .18), 0 2px 6px rgba(20, 20, 30, .1);
+  --note-bg: #fff6c2;
+  --note-text: #3b3600;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #16171a;
+  --dot: #34363c;
+  --panel: #202228;
+  --panel-2: #2a2c33;
+  --text: #e8e9ec;
+  --text-2: #a6abb4;
+  --border: #3b3e46;
+  --accent: #8c9aff;
+  --accent-soft: rgba(140, 154, 255, .16);
+  --wire: #8b919c;
+  --wire-data: #5db4ea;
+  --wire-error: #ff7b72;
+  --wire-event: #f09a63;
+  --node-bg: #202228;
+  --port-fill: #e8e9ec;
+  --port-border: #9aa0ab;
+  --danger: #ff7b72;
+  --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .4);
+  --note-bg: #4a4520;
+  --note-text: #f5efb8;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.4 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+body { display: flex; flex-direction: column; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

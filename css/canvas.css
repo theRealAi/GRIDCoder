@@ -1,0 +1,221 @@
+/* Canvas, world, grid, wires */
+#canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+#canvas.space { cursor: grab; }
+#canvas.panning, #canvas.panning * { cursor: grabbing !important; }
+#canvas.wiring, #canvas.wiring * { cursor: crosshair !important; }
+#canvas.moving, #canvas.moving * { cursor: move !important; }
+
+#grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+}
+
+.wires {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Wires */
+.edge .wire {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.edge .wire-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.edge.wire-data .wire { stroke: var(--wire-data); }
+.edge.wire-error .wire { stroke: var(--wire-error); stroke-dasharray: 6 4; }
+.edge.wire-event .wire { stroke: var(--wire-event); stroke-dasharray: 2 4; }
+.edge.dangling .wire { stroke-dasharray: 3 3; opacity: .6; }
+.edge.selected .wire { stroke: var(--accent); stroke-width: 2.75; }
+.edge.ghosting { opacity: .25; }
+.edge:hover .wire { stroke-width: 2.75; }
+
+.arrow-flow { fill: var(--wire); }
+.arrow-data { fill: var(--wire-data); }
+.arrow-error { fill: var(--wire-error); }
+.arrow-event { fill: var(--wire-event); }
+.arrow-sel { fill: var(--accent); }
+
+.edge .grip {
+  display: none;
+  fill: var(--panel);
+  stroke: var(--accent);
+  stroke-width: 2;
+  cursor: grab;
+  pointer-events: all;
+}
+.edge.selected .grip { display: block; }
+
+.wire-label rect { fill: var(--panel); stroke: var(--border); stroke-width: 1; }
+.wire-label text {
+  fill: var(--text);
+  font: 600 11px var(--font-ui);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.wire-label { pointer-events: none; }
+
+.temp-wire {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.edge-handle { pointer-events: all; }
+.edge-handle .eh-btn { cursor: pointer; }
+.edge-handle .eh-btn circle {
+  fill: var(--panel);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.edge-handle .eh-btn:hover circle { fill: var(--accent); }
+.edge-handle .eh-btn text {
+  fill: var(--text);
+  font: 700 14px var(--font-ui);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.edge-handle .eh-btn:hover text { fill: var(--panel); }
+.edge-handle .eh-del circle { stroke: var(--danger); }
+.edge-handle .eh-del:hover circle { fill: var(--danger); }
+
+.guide-line {
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* Marquee */
+#marquee {
+  position: absolute;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Placeholder */
+.placeholder {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 1.5px dashed var(--accent);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  opacity: .75;
+  pointer-events: none;
+  animation: pulse 1.4s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  z-index: 30;
+}
+.placeholder .caret {
+  width: 2px;
+  height: 18px;
+  background: var(--accent);
+  animation: blink 1s steps(2, start) infinite;
+}
+.placeholder.has-ghost {
+  border-style: solid;
+  background: transparent;
+  animation: none;
+  opacity: .6;
+}
+.placeholder .node { position: absolute; left: 0; top: 0; transform: none !important; pointer-events: none; }
+
+@keyframes pulse { 0%, 100% { opacity: .55; } 50% { opacity: .9; } }
+@keyframes blink { to { visibility: hidden; } }
+
+/* Zoom controls */
+#zoom {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  z-index: 25;
+}
+#zoom button {
+  min-width: 30px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+}
+#zoom button:hover { background: var(--panel-2); }
+#zoom-label { min-width: 52px !important; font-variant-numeric: tabular-nums; }
+
+#minimap {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 190px;
+  height: 130px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  z-index: 25;
+  cursor: pointer;
+}

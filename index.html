@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GRIDCoder</title>
+  <meta name="description" content="GRIDCoder: sketch program logic as a flowmap. Click, pick, connected.">
+  <meta name="author" content="Julien Brami">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/canvas.css">
+  <link rel="stylesheet" href="css/nodes.css">
+  <link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+  <header id="menubar" role="menubar" aria-label="Main menu"></header>
+
+  <main id="canvas" tabindex="-1" aria-label="Flow canvas">
+    <canvas id="grid" aria-hidden="true"></canvas>
+
+    <div id="world" class="world">
+      <div id="groups" class="layer"></div>
+      <svg id="wires" class="wires" aria-hidden="true"></svg>
+      <div id="nodes" class="layer"></div>
+      <div id="placeholder-layer" class="layer"></div>
+    </div>
+
+    <div id="marquee" hidden></div>
+
+    <nav id="crumbs" class="ui-float" hidden aria-label="Flow breadcrumbs"></nav>
+
+    <aside id="inspector" class="ui-float" hidden aria-label="Node inspector"></aside>
+    <canvas id="minimap" class="ui-float" hidden aria-label="Minimap"></canvas>
+
+    <div id="zoom" class="ui-float" role="group" aria-label="Zoom controls">
+      <button type="button" id="hint-chip" class="hint-chip" hidden></button>
+      <button type="button" id="zoom-out" title="Zoom out (-)" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="zoom-label" title="Reset zoom (0)">100%</button>
+      <button type="button" id="zoom-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+      <button type="button" id="zoom-fit" title="Zoom to fit (1)" aria-label="Zoom to fit">&#x2922;</button>
+    </div>
+  </main>
+
+  <div id="overlay"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <noscript>GRIDCoder needs JavaScript.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

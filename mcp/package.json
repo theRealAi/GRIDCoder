@@ -1,0 +1,11 @@
+{
+  "name": "gridcoder-mcp",
+  "version": "0.9.0",
+  "private": true,
+  "author": "Julien Brami <jbrami@pm.me>",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "description": "Zero-dependency MCP server for GRIDCoder: serves the app and lets AI agents edit the open diagram.",
+  "bin": { "gridcoder-mcp": "server.js" },
+  "engines": { "node": ">=18" }
+}
