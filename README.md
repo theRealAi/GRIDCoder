@@ -1,6 +1,6 @@
 
+https://github.com/user-attachments/assets/58decc7c-db16-4b12-8ac7-93ea40949129
 
-https://github.com/user-attachments/assets/66b07abc-4ac9-4f40-a8f6-e34bf133f56e
 
 # GRIDCoder
 
@@ -9,7 +9,8 @@ https://github.com/user-attachments/assets/66b07abc-4ac9-4f40-a8f6-e34bf133f56e
 Don't vibe code. GRID code.  
 Design the logic. Connect the system. Engineer the result.
 
-Created by **Julien Brami**.
+https://github.com/user-attachments/assets/66b07abc-4ac9-4f40-a8f6-e34bf133f56e
+
 
 A browser-based flowchart builder for software logic, and for any complex plan with decisions in it. **Click → pick → connected.** You never leave the canvas.
 
@@ -44,15 +45,6 @@ The same idea works for any complex planning task, not just software. Anything m
 - **You can hand it to an AI.** Export the plan as pseudocode, Markdown or Mermaid, or let an agent build and edit it live over MCP, and ask it to find gaps, compare options or fill in the details. Because the structure is explicit, the model reasons about your plan instead of guessing at it.
 
 The node catalog is software-flavoured, but the generic nodes (Start, Process, Decision, Parallel, Subflow, End, Note, Group, Label and Custom node) do not care what the diagram is about. Use them as they are, or define your own node types.
-
-<p align="center">
-  <video src="[assets/GRIDflow_demo_low.mp4](https://github.com/user-attachments/assets/2da77636-a2bc-4ed6-a11e-95944c9f6413
-)" controls muted loop playsinline width="920">
-    Your viewer does not play embedded video. <a href="[assets/GRIDflow_demo_low.mp4](https://github.com/user-attachments/assets/2da77636-a2bc-4ed6-a11e-95944c9f6413
-)">Watch the demo (MP4)</a>.
-  </video>
-</p>
-
 
 
 <p align="center"><em>A diagram building itself on the canvas, one node at a time.</em></p>
