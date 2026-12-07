@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/66b07abc-4ac9-4f40-a8f6-e34bf133f56e
+
 # GRIDCoder
 
 **GRAPH-BASED REASONING & INTERACTIVE DEVELOPMENT**
@@ -42,10 +46,14 @@ The same idea works for any complex planning task, not just software. Anything m
 The node catalog is software-flavoured, but the generic nodes (Start, Process, Decision, Parallel, Subflow, End, Note, Group, Label and Custom node) do not care what the diagram is about. Use them as they are, or define your own node types.
 
 <p align="center">
-  <video src="assets/GRIDflow_demo_low.mp4" controls muted loop playsinline width="920">
-    Your viewer does not play embedded video. <a href="assets/GRIDflow_demo_low.mp4">Watch the demo (MP4)</a>.
+  <video src="[assets/GRIDflow_demo_low.mp4](https://github.com/user-attachments/assets/2da77636-a2bc-4ed6-a11e-95944c9f6413
+)" controls muted loop playsinline width="920">
+    Your viewer does not play embedded video. <a href="[assets/GRIDflow_demo_low.mp4](https://github.com/user-attachments/assets/2da77636-a2bc-4ed6-a11e-95944c9f6413
+)">Watch the demo (MP4)</a>.
   </video>
 </p>
+
+
 
 <p align="center"><em>A diagram building itself on the canvas, one node at a time.</em></p>
 
