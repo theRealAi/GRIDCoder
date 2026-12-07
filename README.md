@@ -1,5 +1,5 @@
+https://github.com/user-attachments/assets/f68586ee-4ffc-458b-a567-5f8f7085a19d
 
-https://github.com/user-attachments/assets/58decc7c-db16-4b12-8ac7-93ea40949129
 
 
 # GRIDCoder
@@ -8,8 +8,6 @@ https://github.com/user-attachments/assets/58decc7c-db16-4b12-8ac7-93ea40949129
 
 Don't vibe code. GRID code.  
 Design the logic. Connect the system. Engineer the result.
-
-https://github.com/user-attachments/assets/66b07abc-4ac9-4f40-a8f6-e34bf133f56e
 
 
 A browser-based flowchart builder for software logic, and for any complex plan with decisions in it. **Click → pick → connected.** You never leave the canvas.
