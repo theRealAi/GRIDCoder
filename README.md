@@ -263,10 +263,6 @@ build/      build.mjs (single-file executable), package.mjs (zip / tar.gz / .deb
 .github/    workflows/release.yml (CI builds + releases)
 ```
 
-## Ideas for later
-
-Extract-selection-to-subflow, subflow ports (wires that cross the boundary), code skeletons for more languages, diagram diffing.
-
 ## License
 
 - **Community Edition:** [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0)
