@@ -77,7 +77,7 @@ Prefer a single file? Releases contain a standalone executable per platform. It 
 | Platform | File | Run |
 | --- | --- | --- |
 | Windows (x64) | `gridcoder-<version>-win-x64.zip` | Unzip, double-click `gridcoder.exe` |
-| macOS (Apple silicon / Intel) | `gridcoder-<version>-mac-arm64.tar.gz` / `mac-x64.tar.gz` | Extract, run `./gridcoder` |
+| macOS (Apple silicon) | `GRIDCoder-0.9.0.pkg` | Download, double-click and Install as a usual application|
 | Linux (x64 / arm64) | `gridcoder-<version>-linux-*.tar.gz` or `gridcoder_<version>_amd64.deb` / `arm64.deb` | `./gridcoder`, or `sudo apt install ./gridcoder_*.deb` then `gridcoder` |
 
 Double-clicking it opens a small welcome page in your browser (name, version) where you choose who can connect (**Only this computer** `127.0.0.1`, or **Local/Network access** `0.0.0.0`) and the port (default 8765), then press *Start GRIDCoder*. Tick *Don't show this screen again* to start straight away with your saved choice next time; `gridcoder --welcome` brings the screen back. The choice is stored in `~/.gridcoder/config.json`. A small console window stays open; close it to quit. Running it again just reopens the browser. Diagrams saved in the browser library belong to the address, so keep using the same port.
